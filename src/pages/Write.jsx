@@ -4,13 +4,14 @@ import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import axios from 'axios';
 import { useLocation, useNavigate } from 'react-router-dom';
+import moment from 'moment';
 
 const Write = () => {
   const state = useLocation().state
   const [value, setValue] = useState(state?.title || "");
   const [ title, setTitle] = useState(state?.desc || "");
   const [ file, setfile] = useState(null);
-  cosnt [cat, setCat] = useState(state?.cat || "")
+  const [cat, setCat] = useState(state?.cat || "")
 
   const navigate = useNavigate()
 
@@ -54,10 +55,11 @@ const Write = () => {
   return (
     <div className='add'>
       <div className='content'>
-        <input 
-          type='text' 
-          placeholder='title' />
-          onChange = {(e)=>setTitle(e.target.value)}
+        <input
+          type='text'
+          placeholder='title'
+          value={title}
+          onChange={(e)=>setTitle(e.target.value)} />
         <div className="editorContainer">
         <ReactQuill 
           classname='editor' 
@@ -75,8 +77,9 @@ const Write = () => {
           <span>
             <b>Visibility:</b> public
           </span>
-          <input style={{display:'none'}} type="file" name='' id='file'/>
+          <input style={{display:'none'}} type="file" name='' id='file' onChange={(e)=>setfile(e.target.files[0])}/>
           <label className='file' htmlFor='file'>Upload image</label>
+          {file && <span className='filename'>{file.name}</span>}
           <div className="buttons">
             <button>Save as draft</button>
             <button onClick={handleClick}>Publish</button>

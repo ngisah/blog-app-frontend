@@ -1,7 +1,8 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import axios from 'axios';
+import { Link } from 'react-router-dom';
 
-const Menu = () => {
+const Menu = ({cat}) => {
   const [posts, setPosts] = useState([]);
 
   useEffect(() => {
@@ -57,7 +58,9 @@ const Menu = () => {
             <div className='post' key={post.id}>
                 <img src={`../upload/${post?.img}`}  alt=''/>
                 <h2>{post.title}</h2>
-                <button>read more</button>
+                <Link to={`/post/${post.id}`}>
+                  <button>Read More</button>
+                </Link>
             </div>
         ))}
     </div>
